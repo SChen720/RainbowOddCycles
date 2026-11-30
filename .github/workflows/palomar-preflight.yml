@@ -1,0 +1,18 @@
+name: Palomar full mechanical preflight
+on:
+  push:
+    branches: [codex/palomar-preflight-1974dd44]
+    paths: [.github/workflows/palomar-preflight.yml]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: SChen720/RainbowOddCycles
+      commit: '1974dd44eab8aa171560f6abf7cfd5d4482547a0'
+      pipeline_commit: '351a8fde2398f75215fc3e4ada37061d0ef4f151'
+      request_id: rainbow1974a
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
