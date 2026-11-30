@@ -1,0 +1,126 @@
+{
+  "baseline_commit": "1e6cb9b43b59bbe123d530994ae6689c817d4f20",
+  "mapping": {
+    "RainbowOddCycles": "PrescribedRainbowCycles.Basic",
+    "UnformalizedTargets": "PrescribedRainbowCycles.UnformalizedTargets",
+    "FiniteSunflower": "PrescribedRainbowCycles.FiniteSunflower",
+    "RainbowMatching": "PrescribedRainbowCycles.RainbowMatching",
+    "TriangleStability": "PrescribedRainbowCycles.TriangleStability",
+    "TrianglePacking": "PrescribedRainbowCycles.TrianglePacking",
+    "GlobalTrianglePacking": "PrescribedRainbowCycles.GlobalTrianglePacking",
+    "RainbowPaths": "PrescribedRainbowCycles.RainbowPaths",
+    "RainbowAverage": "PrescribedRainbowCycles.RainbowAverage",
+    "RainbowCMNO": "PrescribedRainbowCycles.RainbowCMNO",
+    "TrianglePaths": "PrescribedRainbowCycles.TrianglePaths",
+    "SeedPaths": "PrescribedRainbowCycles.SeedPaths",
+    "BoundedDefect": "PrescribedRainbowCycles.BoundedDefect",
+    "UpperBounds": "PrescribedRainbowCycles.UpperBounds",
+    "ComponentwiseTriangles": "PrescribedRainbowCycles.ComponentwiseTriangles",
+    "ExactThresholds": "PrescribedRainbowCycles.ExactThresholds",
+    "ManuscriptRefinements": "PrescribedRainbowCycles.ManuscriptRefinements"
+  },
+  "modules": [
+    {
+      "original": "RainbowOddCycles.lean",
+      "staging": "PrescribedRainbowCycles/Basic.lean",
+      "sha256": "0aa8ba95945e26c7a6629dfb94451672db743e71c3488bca8c09c31a87defa13",
+      "note": "/-! PALOMAR MODULE ROLE: Finite coloured graphs, cycles, packings, counting, and sharpness constructions. -/\n"
+    },
+    {
+      "original": "UnformalizedTargets.lean",
+      "staging": "PrescribedRainbowCycles/UnformalizedTargets.lean",
+      "sha256": "c4529d1370d9b0420936acd790c13915eab1a81aba30f44af69b64f66a045153",
+      "note": "/-! PALOMAR MODULE ROLE: Precise statements of the five intermediate formalization goals. -/\n"
+    },
+    {
+      "original": "FiniteSunflower.lean",
+      "staging": "PrescribedRainbowCycles/FiniteSunflower.lean",
+      "sha256": "fbd4f9b2fe9aa4dd0ae4305d2ac7e498683db54107f07748af061c258930ce89",
+      "note": "/-! PALOMAR MODULE ROLE: Finite sunflower lemma. -/\n"
+    },
+    {
+      "original": "RainbowMatching.lean",
+      "staging": "PrescribedRainbowCycles/RainbowMatching.lean",
+      "sha256": "394db756575975b7f9bdfbdbb2b323c744aa50c31043907046489ac585a07597",
+      "note": "/-! PALOMAR MODULE ROLE: Rainbow matching extraction. -/\n"
+    },
+    {
+      "original": "TriangleStability.lean",
+      "staging": "PrescribedRainbowCycles/TriangleStability.lean",
+      "sha256": "75b72e7f212f9dbe926653b1213e89d955cf7d4d26f59d0e0bd5f218230293c5",
+      "note": "/-! PALOMAR MODULE ROLE: Triangle stability estimate. -/\n"
+    },
+    {
+      "original": "TrianglePacking.lean",
+      "staging": "PrescribedRainbowCycles/TrianglePacking.lean",
+      "sha256": "9feb1b376d3a13cf8f90e7d08066451ca9f9b5124609571615e6d62553a43a41",
+      "note": "/-! PALOMAR MODULE ROLE: Rainbow triangle packing. -/\n"
+    },
+    {
+      "original": "GlobalTrianglePacking.lean",
+      "staging": "PrescribedRainbowCycles/GlobalTrianglePacking.lean",
+      "sha256": "b5a6894076caf5afdc3710163a24992f0fde5403d9708db6cb69d983a8828b3a",
+      "note": "/-! PALOMAR MODULE ROLE: Globally rainbow triangle packing. -/\n"
+    },
+    {
+      "original": "RainbowPaths.lean",
+      "staging": "PrescribedRainbowCycles/RainbowPaths.lean",
+      "sha256": "17bb39587ff1a7fdc8e7dc180b6c2ad374fb158bd901fb4ab3ea55d48aa2e2a6",
+      "note": "/-! PALOMAR MODULE ROLE: Rainbow path constructions. -/\n"
+    },
+    {
+      "original": "RainbowAverage.lean",
+      "staging": "PrescribedRainbowCycles/RainbowAverage.lean",
+      "sha256": "618612a5d9aaac9e92d59ccb453ef2c8be11aa8e215058e07600eebf51b03003",
+      "note": "/-! PALOMAR MODULE ROLE: Averaging estimates for rainbow paths. -/\n"
+    },
+    {
+      "original": "RainbowCMNO.lean",
+      "staging": "PrescribedRainbowCycles/RainbowCMNO.lean",
+      "sha256": "c0f1044afaa757f5e793b43daa09666fb6b621e8f570d127a347f1d503e529d8",
+      "note": "/-! PALOMAR MODULE ROLE: CMNO-type colour-degree estimates. -/\n"
+    },
+    {
+      "original": "TrianglePaths.lean",
+      "staging": "PrescribedRainbowCycles/TrianglePaths.lean",
+      "sha256": "408aa5ae6dcb2d3f06c20621876813b252992124c78f1312b347971233284452",
+      "note": "/-! PALOMAR MODULE ROLE: Triangle-to-path constructions. -/\n"
+    },
+    {
+      "original": "SeedPaths.lean",
+      "staging": "PrescribedRainbowCycles/SeedPaths.lean",
+      "sha256": "c393743b15c541b79fb7d874972d2a31041bb87cb1aa12533f527388c3528df1",
+      "note": "/-! PALOMAR MODULE ROLE: Seed path constructions. -/\n"
+    },
+    {
+      "original": "BoundedDefect.lean",
+      "staging": "PrescribedRainbowCycles/BoundedDefect.lean",
+      "sha256": "cbc3dc73a93eb52839106b1919399376dee1ed91ec176928481eb6088b5fae4c",
+      "note": "/-! PALOMAR MODULE ROLE: Bounded-defect bridge for prescribed odd cycles. -/\n"
+    },
+    {
+      "original": "UpperBounds.lean",
+      "staging": "PrescribedRainbowCycles/UpperBounds.lean",
+      "sha256": "cf658d3022618456efd388fce240a5dbfd8d06cadeadb629bf156761cb46d8d7",
+      "note": "/-! PALOMAR MODULE ROLE: Globally rainbow upper bound. -/\n"
+    },
+    {
+      "original": "ComponentwiseTriangles.lean",
+      "staging": "PrescribedRainbowCycles/ComponentwiseTriangles.lean",
+      "sha256": "49d110999899d2f2ce46b2934f27b02c1f54aecdf6289c691a7551e1f18efb6a",
+      "note": "/-! PALOMAR MODULE ROLE: Componentwise packing upper bound. -/\n"
+    },
+    {
+      "original": "ExactThresholds.lean",
+      "staging": "PrescribedRainbowCycles/ExactThresholds.lean",
+      "sha256": "3c470eed088714f30f81726457d1c23130cc6a13a774cb36a6ae4433ca3a4449",
+      "note": "/-! PALOMAR MODULE ROLE: Least integer thresholds and the exact asymptotic main theorems. -/\n"
+    },
+    {
+      "original": "ManuscriptRefinements.lean",
+      "staging": "PrescribedRainbowCycles/ManuscriptRefinements.lean",
+      "sha256": "ce60f9898a38d9014107b29bf5db9edfd7682648a56186bbfd15620d9d5e96cc",
+      "note": "/-! Quantitative statements accompanying the 1130 manuscript. -/\n"
+    }
+  ]
+}

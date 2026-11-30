@@ -1,0 +1,100 @@
+name: Lean and interface verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lean-verification-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  proofs:
+    name: Ubuntu x86_64 proof verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: .
+    env:
+      PYTHONUNBUFFERED: '1'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      LEAN_NUM_THREADS: '4'
+    steps:
+      - name: Checkout the workflow commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Assert x86 and verify frozen source inputs
+        run: |
+          test "$(uname -m)" = x86_64
+          sha256sum --check --quiet SOURCE_SHA256SUMS
+          python3 scripts/ci-run.py source-before python3 scripts/check-sources.py
+      - name: Install the project-pinned Lean release
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+      - name: Expose and identify the pinned bundled kernels
+        run: |
+          prefix=$(lean --print-prefix)
+          echo "$prefix/bin" >> "$GITHUB_PATH"
+          python3 scripts/ci-run.py toolchain python3 scripts/check-toolchain.py
+      - name: Build the official pinned bubblewrap
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y meson ninja-build pkg-config libcap-dev
+          python3 scripts/fetch-policy.py
+          bash .lake/palomar-policy/scripts/install_bwrap.sh "$RUNNER_TEMP/palomar-tools"
+          echo "$RUNNER_TEMP/palomar-tools" >> "$GITHUB_PATH"
+      - name: Fetch exact public dependencies
+        run: |
+          python3 scripts/ci-run.py dependencies python3 scripts/fetch-mathlib-cache.py
+          python3 scripts/ci-run.py locks python3 scripts/check-locked-dependencies.py
+      - name: Clean build and independent statement compilation
+        id: build
+        run: |
+          rm -rf .lake/build
+          python3 scripts/ci-run.py challenge lake build Challenge
+          python3 scripts/ci-run.py build lake build
+      - name: Full theorem and transitive axiom audit
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 scripts/ci-run.py axioms python3 verify.py
+      - name: Default sandbox Comparator with NanoDa
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 scripts/ci-run.py comparator bash scripts/verify-comparator.sh
+      - name: Independent Lean, NanoDa and con-ron replays
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 scripts/ci-run.py kernels python3 scripts/verify-independent.py
+      - name: Reject changed statements and unproved solutions
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 scripts/ci-run.py negative-controls python3 scripts/comparator-controls.py
+      - name: Confirm frozen mathematical and verification sources
+        if: always()
+        run: |
+          python3 scripts/ci-run.py source-after python3 scripts/check-sources.py
+          python3 scripts/ci-run.py locks-after python3 scripts/check-locked-dependencies.py
+          git diff --exit-code -- Challenge.lean Solution.lean PrescribedRainbowCycles scripts lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml
+      - name: Record actual results
+        if: always()
+        run: python3 scripts/ci-report.py
+      - name: Preserve this run’s verification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: lean-x86-proofs-${{ github.sha }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            verification/*.log
+            verification/*.json
+            verification/ci/
+            verification/source-sha256.txt

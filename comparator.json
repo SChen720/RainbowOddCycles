@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RainbowOddCyclesRegistry.f_exact",
+    "RainbowOddCyclesRegistry.g_exact",
+    "RainbowOddCyclesRegistry.exact_thresholds",
+    "RainbowOddCyclesRegistry.f_isLeast_integer",
+    "RainbowOddCyclesRegistry.g_isLeast_integer",
+    "RainbowOddCyclesRegistry.ceil_half_characterization",
+    "RainbowOddCyclesRegistry.floor_half_characterization",
+    "RainbowOddCyclesRegistry.upper_hypotheses_nonvacuous",
+    "PrescribedRainbowCycles.Extremal.forcing_exists"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

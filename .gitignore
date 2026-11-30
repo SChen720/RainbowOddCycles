@@ -1,0 +1,37 @@
+/.lake/
+/.venv/
+/__pycache__/
+/scripts/__pycache__/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.ir
+*.aux
+*.log.tmp
+
+# Generated verification output belongs in CI artifacts, not source commits.
+/verification/ci/
+/verification/*.log
+/verification/DECLARATIONS.json
+/verification/independent-results.json
+/verification/canonical-results.json
+/verification/metadata-result.json
+/verification/official-policy-results.json
+/verification/controls.json
+/verification/CI_RESULTS.json
+/verification/RESULTS.json
+.env
+.env.*
+*.pem
+*.key
+
+# Keep development evidence, earlier manuscript directories and archives untracked.
+/private-evidence/
+/manuscript/
+*.zip
+*.tar
+*.tar.gz
+.DS_Store
+/verification/toolchain.json
+/verification/canonical-failure.json

@@ -1,0 +1,44 @@
+{
+  "platform": "Darwin arm64",
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathematical_baseline": "1e6cb9b43b59bbe123d530994ae6689c817d4f20",
+  "source_manifest_sha256": "30af8fbadbc04fe98a92333ec2a2077a781bbcb5ad70253d5f3fc2579a85c340",
+  "local_exit_codes": {
+    "source_before": 0,
+    "source_after": 0,
+    "locks_before": 0,
+    "locks_after": 0,
+    "metadata": 0,
+    "citation_schema": 0,
+    "challenge_build": 0,
+    "clean_lake_build": 0,
+    "verify_py": 0,
+    "recursive_compareAt_and_checkAxioms": 0,
+    "leanchecker_replay": 0,
+    "nanoda": 0,
+    "con_ron_verified": 0,
+    "tex_compile_a": 0,
+    "tex_compile_b": 0,
+    "pdf_byte_comparison": 0
+  },
+  "proof_modules": 17,
+  "named_theorems_and_lemmas": 209,
+  "audited_declarations": 953,
+  "transitive_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "interface_targets": 9,
+  "local_interface_mode": "Separate exports checked by Lake.Check.compareAt and checkAxioms. Linux CI runs the default sandbox.",
+  "solution_export_sha256": "94001205c3a2bd7510d3c3be7df9c8a1e71c6d047b42c13cf09fd2edd1691300",
+  "nanoda_pretty_printer_warning": "Unable to print axioms",
+  "manuscript": {
+    "date": "2026-11-30",
+    "source_sha256": "1a7b9f2f6caf1d5b998e1fd67b327239349886843dd2b7af34b20ecef5c5ecd8",
+    "pdf_sha256": "69c5a4dfa517139230dd17bb31d0815f1f5a5427d889fc3060762e2bae294f0e",
+    "pages": 9,
+    "tectonic": "0.17.0",
+    "source_date_epoch": 1795996800
+  }
+}

@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=verification/policy/formalization-v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Rainbow odd cycles of prescribed lengths"
+  description: >-
+    For each fixed nonempty list of k odd lengths at least three, the least
+    integer minimum colour-degree thresholds in arbitrary edge-coloured finite
+    simple graphs of order n are ceil((n+k)/2) for vertex-disjoint individually
+    rainbow cycles and floor(n/2)+k for a globally rainbow union, for all
+    sufficiently large n. Proper edge-colouring is not assumed. The development
+    proves the upper bounds, sharpness constructions, and integer minimality.
+  authors: ["Shuyan Chen"]
+  responsible_maintainers: ["Shuyan Chen"]
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+sources:
+  - title: "Vertex-disjoint rainbow odd cycles of prescribed lengths"
+    authors: ["Shuyan Chen", "Luyi Li"]
+    contributors: []
+    id: "sha256:1a7b9f2f6caf1d5b998e1fd67b327239349886843dd2b7af34b20ecef5c5ecd8"
+    type: "article"
+    location: "30 November 2026 revision, Theorem 1.1 and the preceding extremal threshold definitions"
+    relationship: "formalizes"
+    note: >-
+      The source identifier is the SHA-256 of the revised LaTeX manuscript.
+      The repository includes that source under paper/manuscript.tex. Theorem 1.1
+      explicitly assumes k >= 1. The definitions immediately precede the theorem.
+      Shuyan Chen directed the Lean formalization.
+    author_endorsement: "participated"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C35", "05C38"]
+status:
+  scope: >-
+    The two asymptotic exact thresholds and their joint version, least INTEGER
+    forcing thresholds, five intermediate formalization goals, sharpness
+    constructions, and the explicit matching, endpoint, edge-minimality and replacement estimates in ManuscriptRefinements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "RainbowOddCyclesRegistry.f_exact"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RainbowOddCyclesRegistry.g_exact"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RainbowOddCyclesRegistry.exact_thresholds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+  known_exclusions:
+    - "No assertion for an empty prescribed length list or n = 0."
+    - "Not every cited literature theorem or best explicit quantitative constant is formalized."
+    - "The bounded-defect bridge uses integer defect bounds; the manuscript's full real-valued quantitative API is not separately exported."
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+      tool_setup: "Lean 4, Mathlib, source inspection, proof development, and automated verification"
+  notes: >-
+    Shuyan Chen directed the formalization and checked its correspondence with
+    the mathematical work of Shuyan Chen and Luyi Li. Codex assisted with Lean
+    proof construction, debugging, project organization, semantic auditing and
+    automated verification. VERIFICATION_SUMMARY.md describes the checks.
+fidelity:
+  divergences: >-
+    Fin k indexes the fixed ordered length list, with k >= 1 and each length odd
+    and >= 3. The colour map is total on vertex pairs; values on nonedges are
+    irrelevant and symmetry is required on edges only. Neither proper colouring
+    nor a finite ambient colour type is assumed. A cycle uses Fin length and
+    cyclic successor, and packing disjointness is pairwise. The functions are
+    Nat.find minima for positive graph order, together with proved minimality
+    among ALL integer thresholds when k >= 1. Natural division expresses the
+    integer ceiling/floor, with comparison-characterization theorems submitted
+    alongside the main statements. The order bound is chosen after the fixed
+    lengths and before n or any host graph; no optimal numerical n0 is claimed.
+    Foundation definitions are independently reproduced in Challenge rather than
+    imported from the proof development. Their types and concrete definitions
+    are subject to Comparator's recursive comparison; there are no definition holes.
+review:
+  status: "self-assessed; kernel-verified baseline"
+  reviewers: ["Codex (AI-assisted audit)"]
+  notes: >-
+    The researcher reports checking the mathematical proofs and theorem
+    correspondence. Definitions, theorem statements, dependencies, and source
+    correspondence were additionally audited with Codex assistance. These are
+    distinct from independent human peer review, which is not claimed.
+    Lean checking, AI-assisted semantic audit, and each independent kernel's
+    actual result are distinguished in VERIFICATION_SUMMARY.md. No Palomar
+    editorial acceptance or official registry verification has occurred.
+alignment:
+  namespace: "RainbowOddCyclesRegistry"
+  statements:
+    - source: "Theorem 1.1, first equality"
+      lean: "RainbowOddCyclesRegistry.f_exact"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.1, second equality"
+      lean: "RainbowOddCyclesRegistry.g_exact"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.1, common sufficiently-large order bound"
+      lean: "RainbowOddCyclesRegistry.exact_thresholds"
+      module: "Solution"
+      status: "proved"

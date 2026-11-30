@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "To cite the Lean formalization, use this software citation. For the mathematical results, cite the manuscript listed in references."
+type: software
+title: "RainbowOddCycles: Lean 4 formalization of vertex-disjoint rainbow odd cycles of prescribed lengths"
+authors:
+  - given-names: Shuyan
+    family-names: Chen
+repository-code: "https://github.com/SChen720/RainbowOddCycles"
+license: Apache-2.0
+references:
+  - type: unpublished
+    url: "https://github.com/SChen720/RainbowOddCycles/blob/main/paper/manuscript.pdf"
+    title: "Vertex-disjoint rainbow odd cycles of prescribed lengths"
+    authors:
+      - given-names: Shuyan
+        family-names: Chen
+      - given-names: Luyi
+        family-names: Li

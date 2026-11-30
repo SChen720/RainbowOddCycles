@@ -1,0 +1,655 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,hmargin=1in,top=0.93in,bottom=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Vertex-disjoint rainbow odd cycles of prescribed lengths},
+  pdfauthor={Shuyan Chen and Luyi Li}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlist[enumerate]{itemsep=1pt,topsep=4pt}
+\title{Vertex-disjoint rainbow odd cycles of prescribed lengths}
+\author{Shuyan Chen\thanks{\raggedright Department of Mathematics, The University of Manchester,
+Manchester, UK. Email: \texttt{shuyan.chen-2@student.manchester.ac.uk}.}
+\qquad Luyi Li\thanks{\raggedright Research Center for Applied Mathematics, Renmin University of China,
+Beijing, China. Email: \texttt{liluyi@ruc.edu.cn}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\ell_1,\ldots,\ell_k$ be fixed odd integers at least three.
+We prove that every sufficiently large edge-colored graph of order $n$ with
+minimum color-degree at least $\lceil(n+k)/2\rceil$ contains vertex-disjoint
+rainbow cycles of lengths $\ell_1,\ldots,\ell_k$. If the union of the cycles
+is required to be rainbow, it suffices to assume that the minimum color-degree is at least $\lfloor n/2\rfloor+k$.
+Both thresholds are sharp, as shown by two constructions based on a
+balanced complete bipartite graph. For the upper bounds, we first find a packing of triangles
+with the required color property and then replace them by cycles of the
+prescribed lengths.
+\end{abstract}
+
+\section{Introduction}
+
+An edge-coloring of a finite simple graph $G$ assigns a color $c(e)$ to each
+edge $e$. For a subgraph $H$, let $c(H)$ be the set of colors on its edges.
+We say that $H$ is \emph{rainbow} if its edges have distinct colors. The
+\emph{color-degree} $d_G^c(v)$ of a vertex $v$ is the number of colors on the
+edges incident with $v$. Write $\delta^c(G)$ for the minimum color-degree
+of $G$ and $C_\ell$ for a cycle of length $\ell$.
+
+Li~\cite{hli} proved that every edge-colored graph of order $n$ with
+$\delta^c(G)\ge (n+1)/2$ contains a rainbow triangle. Li, Ning, Xu and
+Zhang~\cite{lnxz} also obtained this bound and characterized the graphs
+of minimum color-degree at least $n/2$ that contain no rainbow triangle.
+Czygrinow, Molla, Nagle and Oursler~\cite{cmno} showed that the same
+condition $\delta^c(G)\ge (n+1)/2$ guarantees a rainbow $C_\ell$
+for every $\ell\ge 3$ with $n\ge 432\ell$. A balanced complete bipartite graph
+with distinct edge colors shows that the bound is sharp for odd $\ell$.
+
+For two vertex-disjoint rainbow triangles, Hu, Li and Yang~\cite{hly} proved
+that $\delta^c(G)\ge(n+2)/2$ suffices when $n\ge 20$. Chen, Li and
+Ning~\cite{cln} extended the result to all $n\ge 6$. More generally, Liu, Ning
+and Tian~\cite[Theorem~4]{lnt} proved that $\delta^c(G)\ge(n+k)/2$ guarantees
+$k$ vertex-disjoint rainbow triangles when $n\ge 42.5k+48$. These theorems
+allow different triangles to share colors. For cycles of unspecified
+lengths, Fujita, Ning, Xu and Zhang~\cite{fnxz} obtained a sufficient
+condition for $k$ vertex-disjoint rainbow cycles in terms of the number
+of colors incident with at least one vertex of each pair. Li and
+Li~\cite{lili} improved this bound and gave a condition for two vertex-disjoint
+rainbow cycles of different lengths.
+
+Requiring the entire union to be rainbow gives a second packing problem.
+In the anti-Ramsey setting the host graph is complete and the hypothesis
+concerns the total number of colors. Jin and Li~\cite{jinli} studied the
+family of graphs containing two vertex-disjoint cycles, and Wu, Zhang,
+Li and Xiao~\cite{wu} studied the union of a prescribed number of
+vertex-disjoint triangles. Here the host graph is arbitrary and the
+hypothesis concerns its minimum color-degree.
+
+Fix a list $\boldsymbol\ell=(\ell_1,\ldots,\ell_k)$ of odd integers at
+least three, allowing repetitions. Let $f_{\boldsymbol\ell}(n)$ be the least
+integer $d$ such that every edge-colored graph $G$ of order $n$ with
+$\delta^c(G)\ge d$ contains vertex-disjoint rainbow cycles
+$C_{\ell_1},\ldots,C_{\ell_k}$. Define $g_{\boldsymbol\ell}(n)$ by the
+additional requirement that their union be rainbow.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge 1$ and let $\boldsymbol\ell=(\ell_1,\ldots,\ell_k)$ be a fixed list
+of odd integers at least three. For all sufficiently large $n$,
+$$
+ f_{\boldsymbol\ell}(n)=\left\lceil\frac{n+k}{2}\right\rceil
+\text{ and }
+ g_{\boldsymbol\ell}(n)=\left\lfloor\frac n2\right\rfloor+k .
+$$
+\end{theorem}
+
+The two lower bounds arise by forcing every odd cycle to meet one of
+$k-1$ vertices or to use one of $k-1$ colors, respectively. For the first
+upper bound we start with the triangle packing of Liu, Ning and Tian.
+For the second, Lemma~\ref{lem:packing} supplies a packing whose union is
+rainbow. Theorem~\ref{thm:extension} allows us to replace the triangles one at
+a time. Its degree condition tolerates the loss of a bounded number of
+vertices and colors at each replacement.
+
+\section{Rainbow packings of triangles}\label{sec:triangles}
+
+For $X\subseteq V(G)$, write $G[X]$ for the induced subgraph,
+$d_G(v,X)$ for the number of neighbors of $v$ in $X$, and
+$d_G^c(v,X)$ for the number of colors on the edges from $v$ to $X$.
+Let $N_\alpha(v)$ consist of the neighbors $u$ of $v$ for which
+$c(uv)=\alpha$, and put
+$\Delta^{\mathrm{mon}}(G)=\max_{v,\alpha}|N_\alpha(v)|$.
+We call $G$ \emph{edge-minimal} if $\delta^c(G-e)<\delta^c(G)$ for every
+edge $e$. In such a graph every edge has an end at which its color occurs only once. Indeed, if it occurred at least twice at both
+ends, deleting the edge would preserve every color-degree. In particular,
+an edge-minimal graph contains neither a monochromatic triangle nor a
+monochromatic path on four vertices.
+
+\begin{lemma}\label{lem:stability}
+Fix $t\ge 0$. Let $F$ be an edge-minimal edge-colored graph of order $m$
+with $\delta^c(F)\ge m/2-t$ and no rainbow triangle. There are disjoint
+sets $A,B\subseteq V(F)$, each of size at least $m/2-o(m)$, such that
+$d_F^c(a,B)\ge |B|-o(m)$ for every $a\in A$ and
+$d_F^c(b,A)\ge |A|-o(m)$ for every $b\in B$. The error terms are
+uniform in the graph and the vertices as $m\to\infty$ with $t$ fixed.
+\end{lemma}
+
+\begin{proof}
+Set $r=\Delta^{\mathrm{mon}}(F)$. We first show that $r=O_t(\sqrt m)$.
+We may assume $r\ge 2$. Choose $v$ and a color $\zeta$ such that
+$U=N_\zeta(v)$ has size $r$. Choose one neighbor of $v$ for each
+other color incident with $v$, and let $X$ be the set of these neighbors.
+Then $|X|=d_F^c(v)-1$, and
+$Y=V(F)\setminus(\{v\}\cup U\cup X)$ has size
+$$
+ |Y|=m-r-d_F^c(v)\le m/2+t-r.
+$$
+If $x\in X$, $u\in U$ and $xu\in E(F)$, the triangle $vxu$ gives
+$c(xu)\in\{c(vx),\zeta\}$. If $c(xu)=\zeta$, then $xuvu'$ is a
+monochromatic path for any $u'\in U\setminus\{u\}$. Hence every edge
+from $x$ to $U$ has color $c(vx)$.
+
+For each edge $xx'$ in $F[X]$, its color agrees with exactly one of
+$c(vx)$ and $c(vx')$. Orient the edge towards the corresponding end.
+At $x$, the incoming edges, the edge $xv$ and the edges to $U$ all
+have color $c(vx)$. Every other color at $x$ occurs on an outgoing
+edge or on an edge to $Y$. Thus
+$$
+ d^-(x)+d_F(x,U)\le r-1 \mbox{ and }
+ d^+(x)\ge m/2-t-1-|Y|\ge r-2t-1 .
+$$
+Summing over $X$ and using $\sum_x d^+(x)=\sum_x d^-(x)$ gives
+$\sum_{u\in U}d_F(u,X)\le 2t|X|$. Delete from $U$ each vertex with
+more than $r/4$ neighbors in $X$ to obtain $U'$. At most $8tm/r$
+vertices are deleted. If $r/4>2t+1+8tm/r$, then $U'$ is nonempty and
+$$
+ \delta^c(F[U'])\ge m/2-t-r/4-|Y|-1-8tm/r
+ \ge 3r/4-2t-1-8tm/r>r/2.
+$$
+Since $|U'|\le r$, Li's rainbow triangle theorem~\cite{hli} gives a
+contradiction. Hence $r^2\le (8t+4)r+32tm$, as claimed.
+
+Each triangle contains a pair of incident edges of the same color.
+At a vertex $w$, the number of such pairs is at most
+$(r-1)d_F(w)/2$. Thus $F$ has at most $rm^2/2=O_t(m^{5/2})$
+triangles. Counting incidences with vertices and then with edges shows
+that at most $O_t(m^{3/4})$ vertices lie in more than $m^{7/4}$
+triangles, and at most $O_t(m^{7/4})$ edges have more than $m^{3/4}$
+common neighbors of their ends. The edges incident with the exceptional
+vertices also number $O_t(m^{7/4})$. Since $e(F)\ge m(m/2-t)/2$, for
+large $m$ there is an edge $xy$ outside both exceptional edge sets.
+
+Take $A=N_F(x)\setminus N_F(y)$ and $B=N_F(y)\setminus N_F(x)$.
+These sets are disjoint and each has size at least $m/2-t-m^{3/4}$.
+Every edge in $A$ forms a triangle with $x$, and every edge in $B$
+forms one with $y$. Thus each set induces at most $m^{7/4}$ edges.
+Remove from each set the vertices of internal degree greater than
+$m^{7/8}$. At most $2m^{7/8}$ vertices are removed from each set.
+Continue to write $A,B$ for the remaining sets. Each has size at least
+$m/2-o(m)$, so together they omit only $o(m)$ vertices and each has
+size at most $m/2+o(m)$. A vertex $a\in A$ has at most $m^{7/8}$
+neighbors in $A$ and $o(m)$ neighbors outside $A\cup B$. Consequently
+$d_F^c(a,B)\ge m/2-o(m)\ge |B|-o(m)$. The same argument applies to
+$b\in B$.
+\end{proof}
+
+We next find a rainbow matching when many vertices have large color-degree.
+
+\begin{lemma}\label{lem:matching}
+For each positive integer $k$ there is an integer $m(k)$ such that every
+edge-colored graph with at least $m(k)$ vertices of color-degree at
+least $k$ contains a rainbow matching of size $k$.
+\end{lemma}
+
+\begin{proof}
+For fixed integers $a\ge 1$ and $b\ge 2$, the finite sunflower lemma of
+Erd\H{o}s and Rado~\cite[Theorem~III, p.~86]{erdosrado} guarantees that a
+sufficiently large family of $a$-element sets contains $b$ members whose
+pairwise intersections all equal a common set. For a family of distinct
+$a$-element sets, more than $a!(b-1)^a$ members suffice. This follows by induction on $a$. For $a=1$, take $b$ distinct singletons. For $a>1$,
+either there are $b$ disjoint sets, or a maximal disjoint subfamily has
+union of size at most $a(b-1)$ meeting every set. In the latter case
+some element belongs to more than $(a-1)!(b-1)^{a-1}$ sets. Remove it
+from each of these sets and apply the induction hypothesis. Restoring
+the element adds it to their common intersection.
+
+Let $a=2k+1$ and $b=k^{2k+2}+k+1$. It suffices to take
+$m(k)=(k+1)a!(b-1)^a+1$. At each vertex $v$ of color-degree at
+least $k$, choose one star centered at $v$ with $k$ differently
+colored edges. Encode this star by the set of its $k+1$ vertices and
+$k$ colors in the disjoint union of the vertex set and the color set.
+Each resulting $a$-element set can occur for at most $k+1$ centers.
+Consequently there are more than $a!(b-1)^a$ distinct sets. Keep one
+star for each set, and apply the sunflower lemma to obtain $b$ stars
+whose sets have common pairwise intersection $K$. Their centers are
+distinct. At most $k+1$ centers lie in $K$, since $K$ contains at most
+$k+1$ vertices. Discarding the corresponding stars leaves at least
+$k^{2k+2}$ stars.
+
+Number the edges of each remaining star from $1$ to $k$. Every element
+of $K$ belongs to a unique edge of each star, either as a leaf or as a
+color. The edge numbers therefore give a map from $K$ to
+$\{1,\ldots,k\}$ for each star. There are at most
+$k^{|K|}\le k^{2k+1}$ possible maps, so $k$ stars have the same map.
+Label these stars $1,\ldots,k$ and take edge $i$ from star $i$. If two
+chosen edges shared a vertex or a color, that element would lie in $K$,
+where the common map would assign it two different edge numbers. Thus
+the chosen edges form a rainbow matching.
+\end{proof}
+
+\begin{lemma}\label{lem:packing}
+For each fixed positive integer $k$ and all sufficiently large $n$, every
+edge-colored graph $G$ of order $n$ with $\delta^c(G)\ge\lfloor n/2\rfloor+k$
+contains $k$ vertex-disjoint triangles whose union is rainbow.
+\end{lemma}
+
+\begin{proof}
+Take an inclusion-maximal collection of vertex-disjoint triangles whose
+union is rainbow, and suppose its size is $r<k$. Delete their vertices
+and all edges of their colors. The remaining graph $H$ has order
+$h=n-3r$ and contains no rainbow triangle. Each remaining vertex loses
+at most $3r$ colors through vertex deletion and at most $3r$ more
+through color deletion. Hence
+$$
+ \delta^c(H)\ge\lfloor n/2\rfloor+k-6r\ge h/2-5k.
+$$
+Choose an inclusion-minimal spanning subgraph $F$ of $H$ with
+$\delta^c(F)=\delta^c(H)$. This $F$ is edge-minimal. Apply
+Lemma~\ref{lem:stability} to $F$ with $t=5k$. The resulting sets $A,B$
+each have size at least $n/2-o(n)$, and at each of their vertices the
+color-degree across the two sets in $F$ is within $o(n)$ of the size
+of the opposite set.
+
+Let $Z=V(G)\setminus(A\cup B)$, so $|Z|=o(n)$. For each $z\in Z$,
+$
+ d_G^c(z,A)+d_G^c(z,B)\ge\delta^c(G)-|Z|,
+$
+so one of $A$ and $B$ receives at least $n/5$ colors from $z$ when
+$n$ is large. Place $z$ on the side opposite to such a set. Interchange
+the two sides and their names if necessary. We obtain a partition
+$X,Y$ with $A\subseteq X$, $B\subseteq Y$ and $|X|\ge |Y|$. Then
+$$
+ \delta^c(G[X])\ge \delta^c(G)-|Y|\ge k.
+$$
+
+For each $x\in X$, choose $S_x\subseteq B$ so that the edges from
+$x$ to $S_x$ have distinct colors. If $x\in A$, choose edges in $F$
+with $|S_x|\ge |B|-o(n)$. If $x\in X\setminus A$, use edges of $G$
+with $|S_x|\ge n/5$. Call $xy\in E(G[X])$ \emph{good} if at least
+$7k$ vertices of $S_x\cap S_y$ form a rainbow triangle with $xy$.
+Suppose that $x\in A$ is incident with an edge $xy$ that is not good.
+Then $|S_x\cap S_y|\ge n/5-o(n)$. At most two vertices of this
+intersection use $c(xy)$ on an edge to $x$ or $y$, and fewer than $7k$
+form a rainbow triangle. It follows that $c(xb)=c(yb)$ for at least
+$n/6$ vertices $b\in S_x\cap S_y$ when $n$ is large.
+
+For each $b\in B$, put $E_b=\{bx:x\in X,\ b\in S_x\}$, and write
+$c(E_b)$ for its set of colors. The difference between the number of
+selected edges from $b$ to $A$ and the number of their colors is at
+most $|A|-d_F^c(b,A)=o(n)$, since deleting edges cannot increase
+this difference. The remaining edges of $E_b$ contribute at most
+$|X\setminus A|\le|Z|$ to it. Thus $|E_b|-|c(E_b)|=o(n)$ uniformly
+in $b$. A color occurring $j\ge 2$ times contributes $j-1$ to this
+difference, and $j\le 2(j-1)$. Hence only $o(n)$ edges of $E_b$ have
+a color repeated in $E_b$.
+
+For each $x\in A$ incident with an edge that is not good, fix one such
+edge $xy$. There are at least $n/6$ vertices $b$ for which $bx,by\in E_b$
+and $c(bx)=c(by)$. Summing first over $b$ gives only $o(n^2)$ pairs
+$(x,b)$ of this kind. Hence only $o(n)$ vertices of $A$ are incident
+with an edge of $G[X]$ that is not good. In the spanning subgraph of
+$G[X]$ formed by the good edges, at least $n/2-o(n)$ vertices retain
+color-degree at least $k$. For large $n$, Lemma~\ref{lem:matching}
+gives a rainbow matching of $k$ good edges.
+
+Complete its edges, one at a time, to triangles with third vertices
+in $B$. At an edge $xy$, exclude the third vertices already used, the
+colors of the other matching edges, and the colors on the two added
+edges of every earlier triangle. There are at most $k-1$ forbidden
+vertices and $3(k-1)$ forbidden colors. Each color excludes at most
+two candidates in $S_x\cap S_y$, since the edges from each of $x$ and
+$y$ to that intersection have distinct colors. Thus at most $7(k-1)$
+of the $7k$ or more candidates forming a rainbow triangle are
+excluded. The resulting $k$ vertex-disjoint triangles have rainbow union,
+a contradiction.
+\end{proof}
+
+\section{From a rainbow triangle to a longer odd cycle}\label{sec:extension}
+
+For $v\in V(G)$, $X\subseteq N_G(v)$ and $y\ne v$, let
+$\sigma_{v,X}(y)$ denote the number of distinct colors $c(xy)$ for which
+$x\in X\cap N_G(y)$ and $c(xy)\ne c(vx)$. The following two estimates
+are the forms of \cite[Propositions~3.2 and~3.4]{cmno} that we need.
+
+\begin{lemma}\label{lem:average}
+Let $G$ be an edge-minimal edge-colored graph of order $q$.
+Let $v\in V(G)$, $X\subseteq N_G(v)$ and
+$\varnothing\ne Y\subseteq V(G)\setminus\{v\}$. Let $X'$ consist of the
+vertices $x\in X$ for which $c(vx)$ appears only once at $v$. Then
+$$
+ \frac{1}{|Y|}\sum_{y\in Y}\sigma_{v,X}(y)
+ \ge \delta^c(G)+|X|-q-
+       \frac{(\Delta^{\mathrm{mon}}(G)-1)|X'|}{|Y|}.
+$$
+\end{lemma}
+
+\begin{proof}
+At a fixed vertex $y\in Y$, at most $q-|X|$ colors appear on edges to
+vertices outside $X$. Each remaining color not counted by $\sigma_{v,X}(y)$
+appears on some edge $yx$ with $x\in X$ and $c(yx)=c(vx)$.
+Deleting $vx$ would preserve the color-degree at $x$. Edge-minimality
+therefore forces $c(vx)$ to occur only once at $v$, so $x\in X'$.
+For each $x\in X'$, there are at most $\Delta^{\mathrm{mon}}(G)-1$ vertices
+$y\ne v$ with $c(xy)=c(vx)$. Summing over $y$ gives the result.
+\end{proof}
+
+\begin{lemma}\label{lem:close}
+Let $\ell\ge3$ and let $G$ contain no rainbow $C_\ell$. Suppose that
+$X\subseteq N_G(v)$ and that $P$ is a rainbow path from $v$ to $y$ on
+$\ell-1$ vertices. If each color of $P$ occurs at most once among the edges
+from $v$ to $X$, then $\sigma_{v,X}(y)\le 3\ell$.
+\end{lemma}
+
+\begin{proof}
+For each $x\in X\cap N_G(y)$ with $c(xy)\ne c(vx)$, the two edges
+$yx,xv$ would close $P$ to a rainbow $C_\ell$ unless $x\in V(P)$,
+$c(xy)\in c(P)$, or $c(vx)\in c(P)$. The first case accounts for at most
+$\ell-3$ colors $c(xy)$, since $x\notin\{v,y\}$. The second accounts
+for at most $\ell-2$, and the third for at most $\ell-2$, since each color
+of $P$ appears on at most one edge from $v$ to $X$. Thus
+$\sigma_{v,X}(y)\le 3\ell-7$.
+\end{proof}
+
+By \cite[Corollary~3.6]{cmno}, if $\ell\ge3$ and $F$ is
+a nonempty edge-colored graph containing no rainbow $C_\ell$, then
+\begin{equation}\label{eq:cmno}
+ \delta^c(F)\le |V(F)|/2+3\ell.
+\end{equation}
+The next estimate is stated for edge-minimal graphs in
+\cite[Corollary~3.7]{cmno}. We give the argument for an arbitrary graph
+when the specified triangle is nonmonochromatic.
+
+\begin{lemma}\label{lem:endpoints}
+Let $\ell\ge5$ and let $G$ contain no rainbow $C_\ell$. Let $T$ be a
+nonmonochromatic triangle, $v\in V(T)$, and let $\Gamma$ be a set of colors
+disjoint from $c(T)$. Let $Z$ be the set of endpoints of rainbow paths
+starting at $v$ on $\ell-1$ vertices and using no color of $\Gamma$. Then
+$$
+ |Z|\ge \tfrac32\bigl(\delta^c(G)-|\Gamma|-4\ell\bigr).
+$$
+\end{lemma}
+
+\begin{proof}
+Put $s=\delta^c(G)-|\Gamma|$. We may assume $s>4\ell$.
+Label the other vertices of $T$ as $x_1,x_2$ so that $c(vx_2)\ne c(x_1x_2)$.
+For $1\le j\le\ell-2$, let $W_j$ consist of the endpoints of rainbow paths on
+$j$ vertices that start at $x_1$, avoid $\Gamma\cup c(T)$ and meet $T$ only at
+$x_1$. In particular, $W_1=\{x_1\}$ and $|W_2|\ge s-3$.
+
+Fix $2\le j\le\ell-3$ and such a path $P$ ending at $w\in W_j$. Discard
+at $w$ the colors in $\Gamma\cup c(T)\cup c(P)$, then take one incident edge
+of each remaining color. The predecessor of $w$ is already excluded. At most
+$j-2$ candidates lead to the other earlier vertices of $P$, and at most two
+lead to $v$ or $x_2$. Hence the number of possible extensions is at least
+$$
+ \delta^c(G)-(|\Gamma|+3)-(j-1)-(j-2)-2=s-2(j+1).
+$$
+This bound is positive, so by induction $|W_j|\ge s-2j$ for
+$2\le j\le\ell-2$. Moreover $W_{\ell-3}\cup W_{\ell-2}\subseteq Z$. To see this,
+prepend the two edges $vx_2,x_2x_1$ to a path on $\ell-3$ vertices, or the
+edge $vx_1$ to one on $\ell-2$ vertices. All colors of $T$ were excluded
+from the original paths.
+
+Write $W=W_{\ell-3}$. By \eqref{eq:cmno}, some $w\in W$ has
+$d^c_{G[W]}(w)\le |W|/2+3\ell$. Apply the extension count at this $w$ with
+$j=\ell-3$, discarding also all colors from $w$ to $W$. The remaining edges
+give distinct endpoints outside $W$, and hence
+$$
+ |W_{\ell-2}\setminus W|\ge s-2(\ell-2)-|W|/2-3\ell.
+$$
+Since $|W|\ge s-2(\ell-3)$, it follows that
+$$
+ |Z|\ge s+|W|/2-5\ell+4
+       \ge \tfrac32(s-4\ell).\qedhere
+$$
+\end{proof}
+
+The next lemma adapts the alternating-path construction of
+\cite[Section~4, Claim~4.1 and Case~2A]{cmno}, allowing $|Y|$ to exceed $D$.
+
+\begin{lemma}\label{lem:alternating}
+Let $\ell\ge5$ be odd, let $B\ge0$, and let $J$ be an edge-colored graph
+with a partition $V(J)=\{z\}\cup X\cup Y$ such that $|X|=D-1$,
+$|Y|\le D+B$ and $\delta^c(J)\ge D$. Suppose that for some color $\alpha$
+the following hold.
+\begin{enumerate}
+\item[$\rm(i)$] All edges $zx$, $x\in X$, are present, have pairwise
+distinct colors and avoid $\alpha$.
+\item[$\rm(ii)$] Every edge of $J[X]$ has color $\alpha$.
+\item[$\rm(iii)$] There is a rainbow path $zux_1$ with $x_1\in X$.
+\end{enumerate}
+If $D\ge32(\ell+B+2)$, then $J$ contains a rainbow $C_\ell$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $J$ contains no rainbow $C_\ell$. Set $h=4\ell+4(B+2)$.
+Let $D_0$ be the bipartite graph on $X,Y$ whose edges are the $xy\in E(J)$,
+$x\in X$ and $y\in Y$, with $c(xy)=c(zx)$. At each $x\in X$, all colors
+on edges to $V(J)\setminus Y$ belong to $\{c(zx),\alpha\}$. We can therefore
+choose $D-2$ edges from $x$ to $Y$ of distinct colors outside this set.
+In particular, $d_{D_0}(x)\le |Y|-(D-2)\le B+2$. Put
+$$
+ Y_1=\{y\in Y:d_{D_0}(y)\ge4(B+2)\},\qquad
+ Y_2=\{y\in Y:d^c_J(y,X)\le h\}.
+$$
+Counting edges of $D_0$ gives $|Y_1|\le |X|/4$. If $Y_2\ne\varnothing$,
+then \eqref{eq:cmno} gives a vertex $a\in Y_2$ with
+$d^c_{J[Y_2]}(a)\le |Y_2|/2+3\ell$. Counting colors at $a$ on edges
+to $X$, to $z$, to $Y\setminus Y_2$ and to $Y_2$ yields
+$$
+ D\le h+1+(|Y|-|Y_2|)+|Y_2|/2+3\ell.
+$$
+Consequently $|Y_2|\le 2h+2B+2+6\ell=14\ell+10B+18$, also when $Y_2$ is empty.
+
+Write $\ell=2q+1$. Starting from (iii), we construct a rainbow path
+$P_i=zux_1y_1x_2\cdots y_{i-1}x_i$ for each $1\le i\le q$, where
+$x_i\in X$, $y_j\in Y$, and $c(zx_i)\notin c(P_i)$ for $i\ge2$.
+Suppose $i<q$. Take $D-2$ edges from $x_i$ to $Y$ of distinct colors outside
+$\{c(zx_i),\alpha\}$. Discard the choices ending in $Y_1\cup Y_2$ or on
+$P_i$, and those whose colors occur on $P_i$. The path has $2i$ edges,
+and at most $2i$ of its vertices belong to $Y$. Thus, since
+$2i\le\ell-3$, at least
+$$
+ (D-2)-(D-1)/4-(14\ell+10B+18)-2\ell>0
+$$
+choices remain by the hypothesis on $D$. Choose one, $x_i y_i$, and
+write $P'=P_i y_i$ for the extended path.
+
+As $y_i\notin Y_2$, take more than $h$ edges $y_ix$ to $X$ of pairwise
+distinct colors. We exclude $x\in N_{D_0}(y_i)$, costing fewer than
+$4(B+2)$ choices. We also exclude $x\in V(P')$, $c(y_ix)\in c(P')$,
+and $c(zx)\in c(P')$. At most $2i+1$ vertices of $P'$ lie in $X$. Each of the two
+color restrictions also excludes at most $2i+1$ choices, since the
+chosen colors at $y_i$ are distinct, as are the colors on edges from $z$ to $X$. In total fewer than
+$4(B+2)+3\ell<h$ choices are excluded. Any remaining $x_{i+1}=x$
+extends $P'$ by an edge of a new color. The color $c(zx)$ is absent from
+$P'$ and differs from $c(y_ix)$. This proves the induction step.
+Finally, $q\ge2$ and $P_q$ has $\ell-1$ edges, so $x_qz$ closes it to a
+rainbow $C_\ell$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:extension}
+For every fixed odd integer $\ell\ge5$ and integer $t\ge0$, there is an
+$m_0=m_0(\ell,t)$ such that every edge-colored graph $H$ of order
+$m\ge m_0$ with $\delta^c(H)\ge\lfloor m/2\rfloor-t$ and a rainbow triangle
+contains a rainbow $C_\ell$.
+\end{theorem}
+
+\begin{proof}
+Put $R_*=12\ell+8t+5$ and $Q=24\ell R_*+1$. We prove the assertion with
+$m_0=2(Q+t)$. Suppose that $H$ has a rainbow triangle and no rainbow
+$C_\ell$. Put $d=\delta^c(H)$, so that $d\ge Q$ and $m-2d\le2t+1$.
+Choose an inclusion-minimal spanning subgraph $H_0$ of $H$ with
+$\delta^c(H_0)=d$. Thus $H_0$ is edge-minimal.
+
+We first prove that $R=\Delta^{\mathrm{mon}}(H_0)\le R_*$. Suppose $R>R_*$.
+In $H_0$, choose $z$ and a color $\zeta$ for which
+$A=N_{\zeta}(z)$ has size $R$. Choose $d-1$ neighbors of $z$ whose
+edges to $z$ have distinct colors different from $\zeta$, and let $X$
+be their set. Put $Y=V(H_0)\setminus(\{z\}\cup X)$. Then $A\subseteq Y$
+and $|Y|=m-d\le d+2t+1$.
+
+Suppose $H_0[X]$ has an edge whose color differs from $\zeta$. Together
+with $z$ its ends form a nonmonochromatic triangle avoiding $\zeta$.
+By Lemma~\ref{lem:endpoints}, there is a set $Z$ of at least
+$\tfrac32(d-1-4\ell)$ endpoints of rainbow paths on $\ell-1$ vertices
+starting at $z$ and avoiding $\zeta$. Among the edges from $z$ to
+$X\cup A$, only $\zeta$ can repeat. Thus
+$\sigma_{z,X\cup A}(y)\le3\ell$ for all $y\in Z$ by Lemma~\ref{lem:close}.
+Since $R>1$, at most $d-1$ vertices of $X\cup A$ are joined to $z$ by
+a color occurring only once at $z$. Lemma~\ref{lem:average} now gives
+$$
+ 3\ell\ge (R-1)\left(1-\frac{d-1}{|Z|}\right)-(m-2d).
+$$
+Since $d\ge36\ell+1$, we have $|Z|\ge4(d-1)/3$. It follows that
+$R\le 1+4(3\ell+2t+1)=R_*$, a contradiction. Thus every edge of
+$H_0[X]$ has color $\zeta$.
+
+Apply Lemma~\ref{lem:alternating} with $D=d$, $B=2t+1$ and $\alpha=\zeta$.
+The numerical hypothesis holds since $d\ge Q\ge32(\ell+2t+3)$. A rainbow
+two-edge path from $z$ to $X$ would therefore give a rainbow $C_\ell$.
+Such a path would arise from any edge in $H_0[X]$, or from any edge
+between $A$ and $X$ of color different from $\zeta$. Hence $X$ is
+independent, and every edge from $A$ to $X$ has color $\zeta$. For
+$x\in X$, all incident colors other than $c(xz)$ and $\zeta$ must occur
+on edges to $Y\setminus A$. Thus $d\le |Y|-R+2$, which gives
+$R\le m-2d+2\le2t+3$. This contradicts $R>R_*$ and proves the claim.
+
+Now fix a rainbow triangle $T$ of $H$ and put $H_1=H_0\cup T$, restoring any edges of $T$ lost in passing to $H_0$. Since $T$
+is rainbow, adding its edges increases the degree in any one color at any
+vertex by at most one. Thus $\delta^c(H_1)\ge d$ and
+$\Delta^{\mathrm{mon}}(H_1)\le R_*+1$. Fix $v\in V(T)$ and let $S$ consist of $d$ neighbors
+of $v$ in $H_1$ whose edges to $v$ have distinct colors. Lemma~\ref{lem:endpoints} with $\Gamma=\varnothing$ gives a set
+$Z$ of at least $\tfrac32(d-4\ell)$ endpoints of rainbow paths on
+$\ell-1$ vertices starting at $v$. These endpoint and path-closing estimates apply to $H_1$ even if
+adding $T$ has destroyed edge-minimality. By Lemma~\ref{lem:close},
+$\sigma_{v,S}(y)\le3\ell$ for every $y\in Z$.
+
+Following the arc count in \cite[Section~4, Case~1]{cmno}, draw an arc $(x,y)$ whenever $x\in S$, $xy\in E(H_1)$ and $c(xy)\ne c(vx)$.
+Every $x\in S$ sends at least $d-1$ arcs. At each $y\in Z$ the incoming
+arcs use at most $3\ell$ colors, with at most $R_*+1$ arcs of each color.
+Every other vertex receives at most $|S|=d$ arcs. Consequently
+$$
+ d(d-1)\le (m-|Z|)d+3\ell(R_*+1)|Z|.
+$$
+Since $3\ell(R_*+1)/d\le1/6$, this implies
+$$
+ m-d+1\ge\tfrac56|Z|\ge\tfrac54(d-4\ell)>d+2t+2,
+$$
+where the strict inequality follows from $d\ge Q>20\ell+8t+8$. This
+contradicts $m-2d\le2t+1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}
+For the lower bound on $f_{\boldsymbol\ell}(n)$, start with a balanced
+complete bipartite graph on $n-k+1$ vertices. Add a set $S$ of $k-1$
+vertices, joining each to every other vertex of the resulting graph.
+Give all edges distinct colors. The minimum color-degree is
+$$
+ k-1+\left\lfloor\frac{n-k+1}{2}\right\rfloor
+ =\left\lceil\frac{n+k}{2}\right\rceil-1 .
+$$
+Every odd cycle meets $S$, so the graph contains at most $k-1$
+vertex-disjoint odd cycles.
+
+For $g_{\boldsymbol\ell}(n)$, give the edges of a balanced complete
+bipartite graph on $n$ vertices distinct colors. This gives the required
+example for $k=1$. For $k\ge2$, add all edges within the two parts, using
+the same $k-1$ new colors in both parts. In each part, number the vertices
+consecutively from zero and color an edge $ij$ by $i+j\pmod{k-1}$.
+For sufficiently large $n$, each residue occurs at least twice in each
+part. Thus each vertex sees every new color, and the minimum color-degree is
+$\lfloor n/2\rfloor+k-1$. Every odd cycle uses at least one new color.
+A rainbow union of $k$ odd cycles would require at least $k$ distinct new
+colors.
+
+For the upper bounds, take $n$ sufficiently large in terms of
+$\boldsymbol\ell$. If $\delta^c(G)\ge\lceil(n+k)/2\rceil$, then
+$G$ contains $k$ vertex-disjoint rainbow triangles by
+Liu, Ning and Tian~\cite[Theorem~4]{lnt}. If
+$\delta^c(G)\ge\lfloor n/2\rfloor+k$, Lemma~\ref{lem:packing} gives
+$k$ vertex-disjoint triangles whose union is rainbow.
+
+In either case write $T_1,\ldots,T_k$ for the triangles and put
+$L=\sum_{j=1}^k\ell_j$. Process the indices in order, keeping $T_i$
+if $\ell_i=3$. For $\ell_i\ge5$, delete the vertices of all current
+cycles other than $T_i$. If their union is required to be rainbow, also
+delete every edge whose color occurs on one of those other cycles.
+The remaining graph $H$ contains $T_i$, since the cycles are vertex-disjoint
+and, in the second case, their color sets are disjoint as well.
+
+Let $b$ be the number of vertices deleted. The deleted cycles have
+$b$ edges in total, so at most $b$ colors are forbidden. Deleting their
+vertices costs at most $b$ colors at any remaining vertex. Since $b\le L$,
+$$
+ \delta^c(H)\ge\left\lfloor n/2\right\rfloor-2b
+ \ge\left\lfloor |V(H)|/2\right\rfloor-2L .
+$$
+Also $|V(H)|\ge n-L$. Theorem~\ref{thm:extension}, with $t=2L$, now gives
+a rainbow $C_{\ell_i}$ in $H$. It can replace $T_i$ whether or not it meets
+$T_i$. By construction it avoids the other cycles and, when required, all
+their colors. This preserves the packing at every step and proves both
+upper bounds.
+\end{proof}
+
+\section{Acknowledgment}
+A complete formalization of the results of this paper
+in Lean 4 is available at \url{https://github.com/SChen720/RainbowOddCycles}.
+
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt plus 1pt}
+
+\bibitem{hli}
+H. Li, \href{https://doi.org/10.1016/j.disc.2012.11.024}{Rainbow $C_3$'s and
+$C_4$'s in edge-colored graphs}, \emph{Discrete Math.} \textbf{313}
+(2013), 1893--1896.
+
+\bibitem{lnxz}
+B. Li, B. Ning, C. Xu and S. Zhang,
+\href{https://doi.org/10.1016/j.ejc.2013.09.007}{Rainbow triangles in
+edge-colored graphs}, \emph{European J. Combin.} \textbf{36} (2014), 453--459.
+
+\bibitem{cmno}
+A. Czygrinow, T. Molla, B. Nagle and R. Oursler,
+\href{https://doi.org/10.1016/j.ejc.2021.103316}{On odd rainbow cycles in
+edge-colored graphs}, \emph{European J. Combin.} \textbf{94} (2021), 103316.
+
+\bibitem{hly}
+J. Hu, H. Li and D. Yang,
+\href{https://doi.org/10.1016/j.disc.2020.112117}{Vertex-disjoint rainbow
+triangles in edge-colored graphs}, \emph{Discrete Math.} \textbf{343} (2020),
+112117.
+
+\bibitem{cln}
+X. Chen, X. Li and B. Ning,
+\href{https://doi.org/10.1007/s00373-022-02477-z}{Note on rainbow triangles in
+edge-colored graphs}, \emph{Graphs Combin.} \textbf{38} (2022), Article 69.
+
+\bibitem{lnt}
+X. Liu, B. Ning and Y. Tian, Two conjectures on vertex-disjoint rainbow
+triangles, \href{https://arxiv.org/abs/2510.01880}{\mbox{arXiv:2510.01880}} (2025).
+
+\bibitem{fnxz}
+S. Fujita, B. Ning, C. Xu and S. Zhang,
+\href{https://doi.org/10.1016/j.disc.2019.03.012}{On sufficient conditions for
+rainbow cycles in edge-colored graphs}, \emph{Discrete Math.} \textbf{342}
+(2019), 1956--1965.
+
+\bibitem{lili}
+L. Li and X. Li, \href{https://doi.org/10.1016/j.disc.2022.112878}{Vertex-disjoint
+rainbow cycles in edge-colored graphs}, \emph{Discrete Math.} \textbf{345}
+(2022), 112878.
+
+\bibitem{jinli}
+Z. Jin and X. Li, \href{https://doi.org/10.37236/174}{Anti-Ramsey numbers for
+graphs with independent cycles}, \emph{Electron. J. Combin.} \textbf{16}
+(2009), R85.
+
+\bibitem{wu}
+F. Wu, S. Zhang, B. Li and J. Xiao,
+\href{https://doi.org/10.1016/j.disc.2022.113123}{Anti-Ramsey numbers for
+vertex-disjoint triangles}, \emph{Discrete Math.} \textbf{346} (2023), 113123.
+
+\bibitem{erdosrado}
+P. Erd\H{o}s and R. Rado, Intersection theorems for systems of sets,
+\emph{J. London Math. Soc.} \textbf{35} (1960), no.~1, 85--90.
+\href{https://doi.org/10.1112/jlms/s1-35.1.85}{doi:10.1112/jlms/s1-35.1.85}.
+
+\end{thebibliography}
+\end{document}
